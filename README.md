@@ -6,14 +6,14 @@ A lightweight FastAPI-based reranker model server compatible with the OpenAI API
 
 This project currently integrates the following models:
 - [bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3)
-- [jina-reranker-v3](https://huggingface.co/jinaai/jina-embeddings-v3)
+- [jina-reranker-v3](https://huggingface.co/jinaai/jina-reranker-v3)
 - [Qwen3-Reranker-0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B)
 
 You can extend the server by adding your own models with minimal code.
 
 ## Dependencies
 
-Install PyTorch, FastAPI, transformers, and FlagEmbedding appropriate for your target platform. An `environment.yaml` file is provided for reference, tested on NVIDIA Jetson Orin NX (JetPack 6.2.1).
+Install PyTorch, FastAPI, Transformers, and FlagEmbedding appropriate for your target platform. An `environment.yaml` file is provided for reference, tested on NVIDIA Jetson Orin NX (JetPack 6.2.1).
 
 ## Usage
 
@@ -46,7 +46,7 @@ To add a custom model:
 3. Implement the following two methods:
   - `__init__`: Initializes and loads the model.
   - `get_sorted_indexed_scores`: Accepts a query string `query` and a list of document strings `documents`. Returns a `list[tuple[int, float]]` where each tuple contains the document index and its relevance score, sorted in descending order of relevance.
-4. Import `MyReranker` in `settings.py` and add it to the `all_models` dictionary, e.g., `{ "my-reranker": MyReranker, ... }`. Run `pytest` from the project root directory to verify that all models passes the required tests.
+4. Import `MyReranker` in `settings.py` and add it to the `all_models` dictionary, e.g., `{ "my-reranker": MyReranker, ... }`. Run `pytest` from the project root directory to verify that all integrated models pass the required tests.
 
 ### Running the Server
 
@@ -103,4 +103,4 @@ Your PyTorch version may be outdated. Download a newer PyTorch version compatibl
 
 ## License
 
-This project is licensed under the CC-BY-NC-4.0 License.
+This project is licensed under the CC-BY-4.0 License.
