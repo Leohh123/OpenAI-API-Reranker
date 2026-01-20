@@ -1,0 +1,9 @@
+[tool.isort]
+profile = "black"
+line_length = 79
+known_first_party = ["models"]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-x -v -s"
+python_files = "tests.py"
